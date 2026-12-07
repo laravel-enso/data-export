@@ -1,6 +1,6 @@
 {
     "name": "laravel-enso/data-export",
-    "description": "Structure for holding Laravel-Enso exports",
+    "description": "Query-based and synchronous XLSX exports for Laravel Enso",
     "keywords": [
         "data-export",
         "laravel-enso",

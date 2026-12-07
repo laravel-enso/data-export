@@ -127,6 +127,16 @@ Route name:
 - `CustomSheetName`
 - `Notifies`
 
+### Adaptive chunking for asynchronous XLSX exports
+
+The iterator starts with a range based on the span of the model's integer primary keys. If the export query matches too many rows in that range, the iterator narrows it before loading records. This lets the exporter cover sparse key ranges efficiently while limiting the size of dense chunks.
+
+Set `EXPORT_OPTIMAL_CHUNK` to configure `enso.exports.optimalChunk` (default `5000`). To override this setting for one asynchronous exporter, implement `LaravelEnso\DataExport\Contracts\CustomChunkSize` and return a positive integer from `chunkSize(): int`. The value is a limit used by the adaptive iterator. `EXPORT_ROW_LIMIT` controls how many rows go into an XLSX sheet.
+
+### Retained exports
+
+An application can mark a completed export as `LaravelEnso\DataExport\Enums\Statuses::Retained`. The expiration query excludes retained exports, so the scheduled `enso:data-export:purge` command skips them regardless of `EXPORT_RETAIN_FOR`. The package also excludes this status from its deletable states.
+
 ## Depends On
 
 Required Enso packages:
